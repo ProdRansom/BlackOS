@@ -1,0 +1,51 @@
+#!/bin/sh
+# Runs inside the new system while the ISO is being built.
+# (no "set -e": one optional step failing should not stop the whole build)
+
+# everything we added belongs to root
+for p in /usr/share/blackos /usr/share/blackos-shell /usr/share/plymouth/themes/blackos /etc/calamares/branding/blackos \
+         /usr/bin/blackos-shell /usr/bin/blackos-session /usr/lib/live/config/2000-blackos \
+         /usr/share/wayland-sessions/blackos.desktop /usr/share/applications/org.blackos.shell.desktop; do
+    [ -e "$p" ] && chown -R root:root "$p"
+done
+
+# the OS name (kept safe from future updates of base-files)
+if [ ! -e /usr/lib/os-release.debian ]; then
+    dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+fi
+cat > /usr/lib/os-release <<'OSR'
+PRETTY_NAME="BlackOS 2.0"
+NAME="BlackOS"
+VERSION_ID="2.0"
+VERSION="2.0"
+VERSION_CODENAME=trixie
+ID=blackos
+ID_LIKE=debian
+LOGO=blackos
+OSR
+
+# BlackOS is the only session at the login screen
+for f in /usr/share/wayland-sessions/plasma.desktop /usr/share/xsessions/plasma.desktop /usr/share/xsessions/plasmax11.desktop; do
+    if [ -e "$f" ]; then
+        dpkg-divert --local --rename --divert "/usr/share/blackos/disabled-$(basename "$(dirname "$f")")-$(basename "$f")" --add "$f"
+    fi
+done
+
+# installer: our branding, our name, and install the BlackOS session as the default
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -ri 's/^branding:.*/branding: blackos/' /etc/calamares/settings.conf
+fi
+if [ -f /etc/calamares/modules/displaymanager.conf ]; then
+    sed -ri -e 's/^(\s*executable:).*/\1 "blackos-session"/' -e 's/^(\s*desktopFile:).*/\1 "blackos"/' /etc/calamares/modules/displaymanager.conf
+fi
+for f in /usr/share/applications/install-debian.desktop /usr/share/applications/calamares*.desktop; do
+    [ -f "$f" ] && sed -ri -e '/^Name\[/d' -e '/^GenericName/d' -e 's/^Name=.*/Name=Install BlackOS/' -e 's/^Icon=.*/Icon=blackos/' "$f"
+done
+
+# no KDE Welcome Center
+apt-get purge -y plasma-welcome || true
+
+# boot splash and icons
+plymouth-set-default-theme blackos || true
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+update-initramfs -u -k all || true

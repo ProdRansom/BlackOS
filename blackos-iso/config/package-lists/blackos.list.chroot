@@ -1,0 +1,67 @@
+# --- live system & boot ---
+live-boot
+live-config
+live-config-systemd
+linux-image-amd64
+plymouth
+plymouth-themes
+sudo
+intel-microcode
+amd64-microcode
+# --- drivers for real hardware (Wi-Fi, audio, graphics) ---
+firmware-linux
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-sof-signed
+# --- the BlackOS desktop: KDE window manager + blackos-shell's building blocks ---
+kwin-wayland
+xwayland
+sddm
+sddm-theme-breeze
+plasma-workspace
+powerdevil
+polkit-kde-agent-1
+qml6-module-org-kde-layershell
+qml6-module-org-kde-kirigami
+qml6-module-qt-labs-folderlistmodel
+qml6-module-qtcore
+qml6-module-qtquick-window
+xdg-user-dirs
+libnotify-bin
+python3
+breeze
+breeze-icon-theme
+fonts-noto-core
+fonts-noto-color-emoji
+# --- sound, network, bluetooth ---
+pipewire-audio
+wireplumber
+pulseaudio-utils
+plasma-pa
+network-manager
+plasma-nm
+bluedevil
+# --- apps ---
+firefox-esr
+dolphin
+konsole
+kcalc
+kate
+ark
+gwenview
+okular
+kde-spectacle
+systemsettings
+kscreen
+plasma-discover
+# --- installer ---
+calamares
+calamares-settings-debian
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+os-prober

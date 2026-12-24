@@ -1,0 +1,38 @@
+---
+componentName: blackos
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         BlackOS
+    shortProductName:    BlackOS
+    version:             2.0
+    shortVersion:        2.0
+    versionedName:       BlackOS 2.0
+    shortVersionedName:  BlackOS 2.0
+    bootloaderEntryName: BlackOS
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+    SidebarBackground:        "#0b0614"
+    SidebarText:              "#E6D9FF"
+    SidebarTextCurrent:       "#FFFFFF"
+    SidebarBackgroundCurrent: "#5B2FA8"

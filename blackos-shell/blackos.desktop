@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=BlackOS
+Comment=The BlackOS desktop
+Exec=/usr/bin/blackos-session
+DesktopNames=BlackOS;KDE

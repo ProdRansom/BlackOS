@@ -1,0 +1,23 @@
+#!/bin/sh
+# BlackOS live session setup. Runs only when booted from the ISO/USB, never on installed systems.
+U=$(getent passwd 1000 | cut -d: -f1)
+[ -n "$U" ] || exit 0
+H=$(getent passwd 1000 | cut -d: -f6)
+
+# put the installer on the live Desktop so it orbits the black hole
+L=""
+for f in /usr/share/applications/install-debian.desktop /usr/share/applications/calamares*.desktop; do
+    [ -f "$f" ] && { L="$f"; break; }
+done
+if [ -n "$L" ] && [ -d "$H" ]; then
+    mkdir -p "$H/Desktop"
+    sed -e '/^Name\[/d' -e '/^GenericName/d' -e 's/^Name=.*/Name=Install BlackOS/' -e 's/^Icon=.*/Icon=blackos/' "$L" > "$H/Desktop/install-blackos.desktop"
+    chmod +x "$H/Desktop/install-blackos.desktop"
+    chown -R "$U:$U" "$H/Desktop"
+fi
+
+# log the live user straight into BlackOS
+mkdir -p /etc/sddm.conf.d
+printf '[Autologin]\nUser=%s\nSession=blackos.desktop\n' "$U" > /etc/sddm.conf.d/zz-blackos-live.conf
+# Debian's live setup writes its own auto-login into /etc/sddm.conf, which wins; point it at BlackOS too
+[ -f /etc/sddm.conf ] && sed -ri -e 's/^Session=.*/Session=blackos.desktop/' -e "s/^User=.*/User=$U/" /etc/sddm.conf

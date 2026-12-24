@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts a BlackOS session: KDE's window manager (KWin) with blackos-shell as the desktop.
+export XDG_CURRENT_DESKTOP=BlackOS:KDE
+export XDG_SESSION_DESKTOP=BlackOS
+export DESKTOP_SESSION=blackos
+export KDE_FULL_SESSION=true
+export KDE_SESSION_VERSION=6
+export QT_QPA_PLATFORMTHEME=kde
+
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+    exec dbus-run-session "$0" "$@"
+fi
+
+systemctl --user import-environment XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION 2>/dev/null
+exec kwin_wayland --xwayland --exit-with-session /usr/bin/blackos-shell
