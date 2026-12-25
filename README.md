@@ -9,7 +9,7 @@ BlackOS is a Linux distribution built around one idea: there's no taskbar and no
 
 ## Download
 
-**BlackOS 2.0** (2.2 GB ISO): *link coming soon*
+**BlackOS 2.0** (2.2 GB ISO): https://github.com/ProdRansom/BlackOS/releases/latest
 
 Put it on a USB drive with [Rufus](https://rufus.ie) or [balenaEtcher](https://etcher.balena.io), boot from it, and click **Install BlackOS**. Or try it first in VirtualBox (4 GB RAM, 25 GB disk).
 
