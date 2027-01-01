@@ -1,0 +1,10 @@
+#!/bin/sh
+# Turn off mouse acceleration (flat profile) on every mouse KWin knows about.
+# (The mouse page in System Settings is greyed out under BlackOS.)
+for dev in $(busctl --user tree --list org.kde.KWin 2>/dev/null | grep 'InputDevice/event'); do
+    p=$(busctl --user get-property org.kde.KWin "$dev" org.kde.KWin.InputDevice pointer)
+    t=$(busctl --user get-property org.kde.KWin "$dev" org.kde.KWin.InputDevice touchpad)
+    if [ "$p" = "b true" ] && [ "$t" = "b false" ]; then
+        busctl --user set-property org.kde.KWin "$dev" org.kde.KWin.InputDevice pointerAccelerationProfileFlat b true
+    fi
+done

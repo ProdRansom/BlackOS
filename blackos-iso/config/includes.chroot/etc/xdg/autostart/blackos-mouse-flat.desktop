@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=BlackOS mouse (no acceleration)
+Exec=/usr/bin/blackos-mouse-flat
+NoDisplay=true

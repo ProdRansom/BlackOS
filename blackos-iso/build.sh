@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the BlackOS 2.0 ISO.  Usage:  ./build.sh
+# Builds the BlackOS 2.1 ISO.  Usage:  ./build.sh
 # Needs: Debian 13, ~15 GB free disk, internet. Takes 30-90 minutes the first time.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -89,13 +89,13 @@ sudo lb config \
     --bootappend-live "boot=live components quiet splash live-config.user-fullname=BlackOS" \
     --iso-application "BlackOS" \
     --iso-publisher "Caiden" \
-    --iso-volume "BlackOS 2.0" \
-    --image-name blackos-2.0 \
+    --iso-volume "BlackOS 2.1" \
+    --image-name blackos-2.1 \
     --binary-images iso-hybrid \
     --memtest none \
     "${compression[@]}"
 sudo lb build 2>&1 | tee build.log
-iso=$(ls -1 blackos-2.0*.iso 2>/dev/null | head -1)
+iso=$(ls -1 blackos-2.1*.iso 2>/dev/null | head -1)
 if [ -n "$iso" ]; then
     echo; echo "DONE: $HERE/$iso ($(du -h "$iso" | cut -f1))"
 else

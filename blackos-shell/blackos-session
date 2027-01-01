@@ -5,6 +5,11 @@ export XDG_SESSION_DESKTOP=BlackOS
 export DESKTOP_SESSION=blackos
 export KDE_FULL_SESSION=true
 export KDE_SESSION_VERSION=6
+# KDE builds its app list from this menu; without it the list is empty and
+# KWin cannot find blackos-shell's permissions (no windows in the orbit)
+export XDG_MENU_PREFIX=plasma-
+# so Flatpak apps show up in menus and the orbit
+export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
 export QT_QPA_PLATFORMTHEME=kde
 
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
@@ -12,4 +17,5 @@ if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
 fi
 
 systemctl --user import-environment XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION 2>/dev/null
+kbuildsycoca6 >/dev/null 2>&1 || true
 exec kwin_wayland --xwayland --exit-with-session /usr/bin/blackos-shell

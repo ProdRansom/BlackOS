@@ -1,0 +1,4 @@
+[Plugins]
+# KDE grows the cursor when you shake the mouse; that misfires during fast
+# gaming flicks, so BlackOS turns it off
+shakecursorEnabled=false
