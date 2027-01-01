@@ -65,3 +65,11 @@ grub-efi-amd64-signed
 shim-signed
 efibootmgr
 os-prober
+# --- 2.1 additions: screen sharing, Flatpak/App Store, AppImages, clock ---
+xdg-desktop-portal
+xdg-desktop-portal-kde
+flatpak
+plasma-discover-backend-flatpak
+libfuse2t64
+systemd-timesyncd
+curl

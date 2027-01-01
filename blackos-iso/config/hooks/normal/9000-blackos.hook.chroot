@@ -5,7 +5,10 @@
 # everything we added belongs to root
 for p in /usr/share/blackos /usr/share/blackos-shell /usr/share/plymouth/themes/blackos /etc/calamares/branding/blackos \
          /usr/bin/blackos-shell /usr/bin/blackos-session /usr/lib/live/config/2000-blackos \
-         /usr/share/wayland-sessions/blackos.desktop /usr/share/applications/org.blackos.shell.desktop; do
+         /usr/share/wayland-sessions/blackos.desktop /usr/share/applications/org.blackos.shell.desktop \
+         /usr/bin/blackos-mouse-flat /etc/xdg/autostart/blackos-mouse-flat.desktop /etc/xdg/kwinrc \
+         /etc/modprobe.d/blackos-nvidia-sleep.conf /etc/systemd/user/plasma-xdg-desktop-portal-kde.service.d \
+         /etc/xdg/xdg-desktop-portal/blackos-portals.conf; do
     [ -e "$p" ] && chown -R root:root "$p"
 done
 
@@ -14,10 +17,10 @@ if [ ! -e /usr/lib/os-release.debian ]; then
     dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
 fi
 cat > /usr/lib/os-release <<'OSR'
-PRETTY_NAME="BlackOS 2.0"
+PRETTY_NAME="BlackOS 2.1"
 NAME="BlackOS"
-VERSION_ID="2.0"
-VERSION="2.0"
+VERSION_ID="2.1"
+VERSION="2.1"
 VERSION_CODENAME=trixie
 ID=blackos
 ID_LIKE=debian
@@ -44,6 +47,23 @@ done
 
 # no KDE Welcome Center
 apt-get purge -y plasma-welcome || true
+
+# --- BlackOS 2.1 fixes ---
+# man pages are stripped to keep the ISO small, but some packages (Java) still
+# link into these folders when they install, so they must exist
+for i in 1 2 3 4 5 6 7 8; do mkdir -p /usr/share/man/man$i; done
+
+# every new user gets a Desktop folder (apps placed there orbit the black hole)
+mkdir -p /etc/skel/Desktop
+
+# Nvidia sleep/wake helpers (only present once the Nvidia driver is installed)
+for u in nvidia-suspend nvidia-resume nvidia-hibernate; do
+    systemctl enable "$u.service" 2>/dev/null || true
+done
+
+# Flathub in the App Store, and the clock kept right over the internet
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+systemctl enable systemd-timesyncd.service 2>/dev/null || true
 
 # boot splash and icons
 plymouth-set-default-theme blackos || true

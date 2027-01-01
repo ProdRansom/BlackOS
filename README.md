@@ -57,6 +57,7 @@ Then pick **BlackOS** in the session list at the login screen.
 
 - **1.0:** a Plasma desktop widget on a customized Kubuntu ISO.
 - **2.0:** the desktop rewritten as its own program, on a Debian base, with its own notification server and an ISO built from a recipe.
+- **2.1 (in progress):** fixes from running 2.0 on real hardware: open windows in the orbit, Nvidia black screen and after-sleep glitches, screen sharing (Discord/Vesktop, OBS, browsers), Flatpak apps and Flathub, AppImages, clock sync, Java installs, mouse acceleration off, no giant cursor on fast flicks.
 
 ## Credits
 
